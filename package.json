@@ -1,33 +1,22 @@
 {
-  "name": "bummercityreact",
+  "name": "bummer-city",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://fennmacon.github.io/Bummer-City/",
-  "dependencies": {
-    "bootstrap": "^4.3.1",
-    "react": "^16.8.2",
-    "react-dom": "^16.8.2",
-    "react-scripts": "2.1.5",
-    "tachyons": "^4.11.1"
-  },
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tachyons": "4.11.1"
   },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie <= 11",
-    "not op_mini all"
-  ],
   "devDependencies": {
-    "gh-pages": "^2.0.1"
+    "vite": "8.4.1"
   }
 }
