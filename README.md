@@ -4,8 +4,7 @@ React site built with Vite. Use Node.js 24 LTS and npm.
 
 ## Local development
 
-Run `npm ci` with a checked-in lockfile. For the initial migration, run
-`npm install` once and commit the generated package-lock.json after reviewing it.
+Run `npm ci` to install the locked dependencies.
 Then run `npm start`. Keep the server on localhost.
 
 ## Checks
@@ -22,7 +21,7 @@ Tachyons and the navigation stylesheet supply the site styles.
 ## Publishing
 
 The workflow checks pull requests and pushes to master and modernize/vite.
-It saves the npm lockfile as a run artifact for review. A push alone does
+It installs the locked dependencies with `npm ci`. A push alone does
 not trigger the workflow's publish job.
 
 Before publishing, confirm the live domain's hosting provider and the

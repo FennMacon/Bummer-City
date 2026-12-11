@@ -23,20 +23,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Require a reviewed lockfile before publishing
-        if: inputs.publish
-        run: test -f package-lock.json
-      - name: Install dependencies
-        run: |
-          if test -f package-lock.json; then
-            npm ci
-          else
-            npm install
-          fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dependency-lock
-          path: package-lock.json
+      - run: npm ci
       - run: npm test
       - run: npm run build
       - run: npm audit --audit-level=high
