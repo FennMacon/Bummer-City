@@ -6,7 +6,7 @@ const HouseShow = () => {
 	return (
 		<div className="flex flex-wrap flex-nowrap-l">
 			<div className="mr4 w-100">
-	        	<h1 className="baskerville bb b--moon-gray"><i>House Show Theory and Practice</i></h1>
+		<h1 className="baskerville bb b--moon-gray"><i>House Show Theory and Practice</i></h1>
 				<p>We at the BCHS are committed to a world where artists and fans feel empowered to create their own sharing spaces on their own terms. If you would like to start running your own art or community space but are not sure how to go about it, get in touch! We can help!</p>
 				<p>Relatedly, we are committed to the art of the House Show and believe that it only takes a little bit of attention and a basic concern for the craft of event-running to turn an otherwise boring, mediocre house show into a genuinely exciting, inclusive, magical event. See our Field Guide for House Concerts (2015) below for further details. </p>
 				<p><a href="https://docs.google.com/document/d/1igNUNhOekssoKzlYGBE9LV0861xGb8SJ_7I-7rhcxJc/edit?usp=sharing"><b>Link to the Bummer City Historical Society Field Guide for House Concerts (2015 edition) </b></a></p>
@@ -16,10 +16,10 @@ const HouseShow = () => {
 
 				<img src={kelly} alt="Kelly Dickinson performing at the Bummer City Winter Gala in 2016"/>
 				<p>Kelly Dickinson performing at the Bummer City Winter Gala in 2016</p>
-   		    </div>
+		    </div>
 	         <Sidebar />
          </div>
-   	);
+	);
 };
 
 export default HouseShow;

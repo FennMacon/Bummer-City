@@ -9,7 +9,7 @@ Then run `npm start`. Keep the server on localhost.
 
 ## Checks
 
-- `npm test` renders the homepage and all 16 sections.
+- `npm test` renders the homepage and all 15 public sections.
 - `npm run build` writes the static site to dist/.
 - `npm run preview` serves that build locally. Check the banner, cards,
   dropdowns, return-to-home title and external links on desktop and mobile.
@@ -24,10 +24,12 @@ The workflow checks pull requests and pushes to master and modernize/vite.
 It installs the locked dependencies with `npm ci`. A push alone does
 not trigger the workflow's publish job.
 
-Before publishing, confirm the live domain's hosting provider and the
-configured Pages source and custom domain. The old gh-pages branch uses
-a different base path from the original package.json. Do not change DNS
-or switch the Pages source without confirming which deployment is live.
+The published text, navigation, and images were restored from
+[nmamidon/bummercitytwo on gh-pages](https://github.com/nmamidon/bummercitytwo/tree/7e5977fdc7a7205274ecaf7297705b9c251a2091)
+using its JavaScript and CSS source maps and static media. Its CNAME lists
+www.bummercityhistoricalsociety.com. Before publishing, compare with the
+live site again and coordinate any hosting changes with the domain owner.
+Merging this branch in FennMacon/Bummer-City does not update that other repository.
 
 For GitHub Pages, use GitHub Actions as the source. With the lockfile committed
 on master, run **Check site and optionally publish** on master and check

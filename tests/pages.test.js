@@ -16,11 +16,10 @@ const pages = {
   issues: 'Issues',
   localgov: 'How Does Local Government Work?',
   civicengagement: 'Civic Engagement Opportunities',
-  openmic: 'Bummer City Open Mic',
-  pastfeatures: 'Open Mic Past Features',
-  pictures: 'Open Mic Pictures',
+  openmic: 'Bummer City Open Mic (BCOM)',
+  upcomingcecevents: 'Upcoming Events',
   bcbc: 'Bummer City Billiards Club',
-  leg: 'Leg',
+  leg: 'L . E . G .',
   eventslist: 'Events List',
   houseshow: 'House Show Theory and Practice',
   mctheprofessor: 'MCTheProfessor.GOV',
@@ -45,10 +44,16 @@ test('site sections', async t => {
       app.state = { page };
       const content = renderToStaticMarkup(app.pageData());
       assert.ok(content.includes('>' + heading + '<'), heading);
+      assert.doesNotMatch(content, />\s*words(?: maybe a link in a new tab)?\s*</i);
+      if (page === 'eventslist') {
+        assert.match(content, /Via Facebook/);
+        assert.match(content, /Via a google doc/);
+      }
+      if (page === 'openmic') assert.match(content, /2nd Thursday of each month/);
       const html = renderToStaticMarkup(app.render());
       assert.match(html, /<nav>/);
       assert.match(html, /Bummer City Historical Society/);
-      if (page === 'home') assert.equal(content.match(/<img /g).length, 10);
+      if (page === 'home') assert.equal(content.match(/<img /g).length, 11);
     });
   }
 });
