@@ -1,68 +1,38 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Bummer City Historical Society
 
-## Available Scripts
+React site built with Vite. Use Node.js 24 LTS and npm.
 
-In the project directory, you can run:
+## Local development
 
-### `npm start`
+Run `npm ci` to install the locked dependencies.
+Then run `npm start`. Keep the server on localhost.
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Checks
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+- `npm test` renders the homepage and all 15 public sections.
+- `npm run build` writes the static site to dist/.
+- `npm run preview` serves that build locally. Check the banner, cards,
+  dropdowns, return-to-home title and external links on desktop and mobile.
+- `npm audit` checks the complete dependency tree, including build tools.
 
-### `npm test`
+Keep node_modules, build and dist out of Git. Images live under src/img.
+Tachyons and the navigation stylesheet supply the site styles.
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Publishing
 
-### `npm run build`
+The workflow checks pull requests and pushes to master and modernize/vite.
+It installs the locked dependencies with `npm ci`. A push alone does
+not trigger the workflow's publish job.
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The published text, navigation, and images were restored from
+[nmamidon/bummercitytwo on gh-pages](https://github.com/nmamidon/bummercitytwo/tree/7e5977fdc7a7205274ecaf7297705b9c251a2091)
+using its JavaScript and CSS source maps and static media. Its CNAME lists
+www.bummercityhistoricalsociety.com. Before publishing, compare with the
+live site again and coordinate any hosting changes with the domain owner.
+Merging this branch in FennMacon/Bummer-City does not update that other repository.
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+For GitHub Pages, use GitHub Actions as the source. With the lockfile committed
+on master, run **Check site and optionally publish** on master and check
+**Publish master to GitHub Pages**. Relative asset URLs support both the
+domain root and a repository subpath. To roll back, revert the relevant
+change on master and publish the previously verified version.
